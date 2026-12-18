@@ -63,7 +63,7 @@ npm test && npm run build
 
 - Sonido: revisar volumen y componer una melodía distinta por tema si apetece; ahora hay una sola melodía con efectos para todos.
 - Jugabilidad: añadir una flor/objeto extra, enemigos que disparen o jefes finales; de momento el castillo termina con mástil y escalinata.
-- Niveles: el buscador tarda ~25 s en llegar a la meta de cada nivel; se pueden alargar o añadir secretos, pero conviene mantener `npm test` en verde.
+- Niveles: el buscador encuentra un recorrido de unos 20–26 s de juego hasta la meta de cada nivel; se pueden alargar o añadir secretos, pero conviene mantener `npm test` en verde.
 - Mapas: si se cambia el ancho de un nivel, revisar `n.plataforma` (la oscilación no puede salirse) y los textos de `pista`.
 - Accesibilidad: opción de rebajar velocidad o quitar música por separado; recordar que el sonido ya se alterna con M y se guarda.
 - Gráficos: el arte es procedural; si se sustituye por sprites, mantener el lienzo interno 480 × 272 para no romper la cámara ni el HUD.
