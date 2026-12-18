@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#12333d">
+<title>Medina Sidonia · El salto de los cinco sellos</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+[hidden]{display:none!important}
+:root{color:#fff7dc;font:15px/1.45 system-ui,sans-serif;--gold:#ffcf70;--navy:#122b34ef;--cream:#fff7dc}
+html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#1d4a56,#0c1f27 70%)}
+body{display:grid;place-items:center;color:var(--cream)}
+#marco{position:fixed;inset:0;display:grid;place-items:center}
+#lienzo{display:block;background:#0d252d;border:1px solid #ffffff22;border-radius:14px;box-shadow:0 20px 70px #0009,0 0 0 4px #0b1c23;image-rendering:pixelated;image-rendering:crisp-edges}
+button{color:inherit;font:inherit;font-weight:650;cursor:pointer;background:#1c424d;border:1px solid #ffffff33;box-shadow:0 4px 15px #1c182624;border-radius:12px;padding:11px 16px;transition:background .15s,transform .08s;touch-action:manipulation}
+button:hover,button:focus-visible{background:#28606b;outline:2px solid #ffcf7088;outline-offset:2px}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.35;cursor:default}
+kbd{display:inline-block;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--gold);background:#0b2028;border:1px solid #ffffff2b;border-radius:4px;padding:3px 5px;margin:0 1px;vertical-align:1px}
+a{color:var(--gold)}
+#capa{position:fixed;inset:0;z-index:10;pointer-events:none}
+.pantalla{position:fixed;inset:0;display:grid;place-items:center;padding:18px;overflow:auto;pointer-events:auto;background:#07161db8;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.panel{width:min(94vw,580px);background:linear-gradient(160deg,#133541f2,#0d242df5);border:1px solid #ffcf7040;border-radius:22px;padding:26px 28px 22px;box-shadow:0 24px 80px #000a;text-align:center}
+.panel.compacto{width:min(92vw,440px)}
+.sello{display:block;margin:0 0 10px;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase}
+h1{font:normal clamp(34px,6.4vw,54px)/1.02 Georgia,"Times New Roman",serif;margin:0 0 14px;letter-spacing:-.8px;color:#fff9e9;text-shadow:0 3px 0 #00000040}
+h2{font:normal clamp(26px,5vw,38px)/1.08 Georgia,"Times New Roman",serif;margin:2px 0 10px;color:#fff9e9}
+.intro{margin:0 auto 16px;max-width:430px;color:#d5e5e4;font-size:14px;line-height:1.5}
+.selector{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 16px}
+.selector button{width:44px;height:44px;padding:0;border-radius:50%;font-size:17px;line-height:1}
+.selector div{min-width:200px;padding:9px 14px;border-radius:12px;background:#0a1e26;border:1px solid #ffffff24}
+.selector small{display:block;color:var(--gold);font-size:9px;font-weight:800;letter-spacing:2px}
+.selector strong{display:block;font:normal 21px/1.25 Georgia,serif;color:#fff9e9;margin-top:2px}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0 14px}
+button.primario{background:var(--gold);color:#16323a;border-color:#ffe8b6;box-shadow:0 6px 22px #ffcf7033}
+button.primario:hover,button.primario:focus-visible{background:#ffe5a4}
+button.primario kbd{color:#16323a;background:#fff6d9;border-color:#16323a33}
+.ayuda{margin:10px 0 4px;font-size:12px;line-height:1.8;color:#bfd5d4}
+.enlaces{margin:12px 0 0;font-size:12px;color:#9fb9ba}
+.enlaces a{text-decoration:none;border-bottom:1px dotted #ffcf7077}
+.enlaces a:hover{border-bottom-style:solid}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 18px}
+.stats div{background:#0a1e26;border:1px solid #ffffff1f;border-radius:12px;padding:10px 6px}
+.stats small{display:block;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:800}
+.stats strong{display:block;font:normal 22px/1.3 Georgia,serif;color:#fff9e9;font-variant-numeric:tabular-nums}
+.nota{font-size:12px;color:#b9cfce;margin:8px 0 0;line-height:1.55}
+.insignia{display:inline-block;margin-bottom:8px;padding:5px 10px;border-radius:99px;background:#3cb36b22;border:1px solid #3cb36b77;color:#9bf0b0;font-size:11px;font-weight:750;letter-spacing:.4px}
+.insignia.pendiente{background:#ffcf7018;border-color:#ffcf7055;color:#ffcf70}
+#aviso{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:20;background:var(--navy);border:1px solid #ffcf7055;border-radius:12px;padding:10px 16px;font-size:13px;box-shadow:0 10px 30px #0007;pointer-events:none;white-space:nowrap}
+#toque{position:fixed;inset:0;z-index:5;pointer-events:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 18px 18px}
+#toque .lado{display:flex;gap:14px;pointer-events:none}
+#toque button{pointer-events:auto;width:66px;height:66px;padding:0;border-radius:50%;font-size:23px;background:#122b34b8;border:2px solid #ffcf7077;color:#fff3cf;box-shadow:0 6px 20px #0007;backdrop-filter:blur(2px)}
+#toque #btn-salto{width:78px;height:78px;font-size:28px;background:#ffcf70cc;color:#17323a;border-color:#fff3cf}
+@media (max-width:560px){.panel{padding:22px 18px 18px}.selector div{min-width:150px}.stats{grid-template-columns:repeat(3,1fr)}}
+@media (max-height:480px){.panel{padding:16px 20px 14px}h1{font-size:34px;margin-bottom:8px}.intro{margin-bottom:10px}.selector{margin:8px 0 10px}.ayuda{display:none}}
+</style>
+</head>
+<body>
+<div id="marco">
+  <canvas id="lienzo" width="480" height="272" aria-label="Medina Sidonia: El salto de los cinco sellos"></canvas>
+  <div id="toque" hidden>
+    <div class="lado">
+      <button id="btn-izq" aria-label="Mover a la izquierda">◀</button>
+      <button id="btn-der" aria-label="Mover a la derecha">▶</button>
+    </div>
+    <div class="lado">
+      <button id="btn-salto" aria-label="Saltar">A</button>
+    </div>
+  </div>
+</div>
+
+<div id="capa">
+  <section id="pantalla-titulo" class="pantalla">
+    <div class="panel">
+      <span class="sello">Medina Sidonia · Juego de plataformas</span>
+      <h1>El salto de los<br>cinco sellos</h1>
+      <p class="intro">Cinco rincones del pueblo, cinco sellos escondidos. Corre, salta, pisa palomas y reúne los cinco sellos.</p>
+      <div class="selector">
+        <button id="nivel-prev" aria-label="Nivel anterior">◀</button>
+        <div><small>ELIGE NIVEL</small><strong id="nivel-elegido">1 · La Alameda</strong></div>
+        <button id="nivel-next" aria-label="Nivel siguiente">▶</button>
+      </div>
+      <p class="nota" id="titulo-sellos" style="margin-top:-6px;margin-bottom:8px">Sellos conseguidos: 0 de 5</p>
+      <div class="acciones">
+        <button id="btn-jugar" class="primario">Jugar <kbd>Enter</kbd></button>
+        <button id="btn-sonido">Sonido: sí <kbd>M</kbd></button>
+      </div>
+      <p class="ayuda"><kbd>←</kbd><kbd>→</kbd> o <kbd>A</kbd><kbd>D</kbd> moverse · <kbd>Espacio</kbd>, <kbd>↑</kbd> o <kbd>W</kbd> saltar · <kbd>P</kbd> pausa · <kbd>R</kbd> reiniciar nivel</p>
+      <p class="enlaces"><a href="https://antoniojpan.github.io/gta-medina/">Versión 3D: GTA Medina Sidonia</a> · <a href="https://antoniojpan.github.io/tools/">Más juegos</a></p>
+    </div>
+  </section>
+
+  <section id="pantalla-pausa" class="pantalla" hidden>
+    <div class="panel compacto">
+      <span class="sello">En pausa</span>
+      <h2>¿Seguimos?</h2>
+      <p class="intro">El reloj está parado. Puedes continuar, reiniciar el nivel o volver al título.</p>
+      <div class="acciones">
+        <button id="btn-continuar" class="primario">Continuar <kbd>P</kbd></button>
+        <button id="btn-reiniciar">Reiniciar nivel <kbd>R</kbd></button>
+      </div>
+      <div class="acciones" style="margin-bottom:0">
+        <button id="btn-salir">Volver al título</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="pantalla-superado" class="pantalla" hidden>
+    <div class="panel compacto">
+      <span class="sello" id="superado-sello">Nivel superado</span>
+      <h2 id="superado-nombre">La Alameda</h2>
+      <p class="nota" id="superado-insignia"></p>
+      <div class="stats">
+        <div><small>Espárragos</small><strong id="superado-esparragos">0</strong></div>
+        <div><small>Puntos</small><strong id="superado-puntos">0</strong></div>
+        <div><small>Tiempo</small><strong id="superado-tiempo">00:00</strong></div>
+      </div>
+      <div class="acciones" style="margin-bottom:0">
+        <button id="btn-siguiente" class="primario">Siguiente nivel <kbd>Enter</kbd></button>
+        <button id="btn-titulo-superado">Título</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="pantalla-gameover" class="pantalla" hidden>
+    <div class="panel compacto">
+      <span class="sello">Sin vidas</span>
+      <h2>Fin de la partida</h2>
+      <p class="intro" id="gameover-texto">Las palomas han ganado esta vez. ¿Otra oportunidad?</p>
+      <div class="acciones" style="margin-bottom:0">
+        <button id="btn-reintentar" class="primario">Reintentar nivel <kbd>Enter</kbd></button>
+        <button id="btn-titulo-gameover">Volver al título</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="pantalla-victoria" class="pantalla" hidden>
+    <div class="panel">
+      <span class="sello">Fin del recorrido</span>
+      <h2 id="victoria-titulo">¡Los cinco sellos son tuyos!</h2>
+      <p class="intro" id="victoria-texto">Has recorrido Medina Sidonia de la Alameda al castillo.</p>
+      <div class="stats">
+        <div><small>Sellos</small><strong id="victoria-sellos">5/5</strong></div>
+        <div><small>Espárragos</small><strong id="victoria-esparragos">0</strong></div>
+        <div><small>Puntos</small><strong id="victoria-puntos">0</strong></div>
+      </div>
+      <p class="nota" id="victoria-tiempo">Tiempo total: 00:00</p>
+      <div class="acciones" style="margin:16px 0 0">
+        <button id="btn-otra-vez" class="primario">Jugar de nuevo <kbd>Enter</kbd></button>
+        <button id="btn-titulo-victoria">Volver al título</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="aviso" hidden></div>
+</div>
+
+<script>GAME_SCRIPT</script>
+</body>
+</html>
